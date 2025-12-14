@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>KALVO CTK</title>
+    
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#020617">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon.png">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Import Map: Carga Gemini SDK directamente desde CDN -->
+    <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.run/@google/genai",
+    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "vite": "https://esm.sh/vite@^7.2.7",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
+  }
+}
+</script>
+</head>
+<body>
+
+    <!-- MODAL: API Key Setup -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <h2>🔐 ACCESO AL SISTEMA</h2>
+            <p>Introduce tu API Key de Google Gemini para activar a CTK.</p>
+            <input type="password" id="api-key-input" placeholder="Pegar API Key aquí...">
+            <button id="save-key-btn">INICIAR SISTEMA</button>
+            <p class="small">La llave se guarda localmente en tu dispositivo.</p>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="brand">
+            <div class="status-indicator online"></div>
+            <div>
+                <h1>KALVO CTK</h1>
+                <span class="subtitle">SISTEMA OPERATIVO vXK-69</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN VIEWS -->
+    <main>
+        <!-- Chat View -->
+        <div id="view-chat" class="view active">
+            <div id="chat-container">
+                <div class="message system">
+                    CTK ONLINE. Sistema de gobierno personal activado. ¿Cuál es la misión de hoy, Rafael?
+                </div>
+            </div>
+            <div class="input-area">
+                <textarea id="message-input" placeholder="Comando o situación..."></textarea>
+                <button id="send-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Tools View -->
+        <div id="view-tools" class="view">
+            <h2>ARSENAL TÁCTICO</h2>
+            
+            <!-- Pomodoro Tool -->
+            <div class="card pomodoro-card">
+                <h3>⏱️ NÚCLEO POMODORO</h3>
+                <div id="timer-display">25:00</div>
+                <div class="timer-controls">
+                    <button id="pomo-toggle">EJECUTAR</button>
+                    <button id="pomo-reset" class="secondary">RESET</button>
+                </div>
+            </div>
+
+            <!-- Install PWA Button -->
+            <div id="install-container" class="card install-card hidden">
+                <h3>⬇️ INSTALAR PROTOCOLO</h3>
+                <p>Añadir a pantalla de inicio para acceso offline.</p>
+                <button id="install-btn">INSTALAR AHORA</button>
+            </div>
+
+            <div class="card info-card">
+                <h3>🧠 HERRAMIENTAS MENTALES</h3>
+                <p>Solicita "Modo Feynman" o "GTD" directamente en el chat.</p>
+            </div>
+            
+            <button id="reset-key-btn" class="danger-btn">BORRAR CREDENCIALES</button>
+        </div>
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav>
+        <button class="nav-btn active" data-target="view-chat">
+            <span>💬</span>
+            <small>COMANDO</small>
+        </button>
+        <button class="nav-btn" data-target="view-tools">
+            <span>🛠️</span>
+            <small>TÁCTICAS</small>
+        </button>
+    </nav>
+
+    <!-- Logic -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "KALVO CTK System",
+  "short_name": "CTK",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "description": "Sistema de gobierno personal CTK para Rafael Vanegas.",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
